@@ -13,9 +13,22 @@ export const Card = ({ project }) => {
         github_url,
         image_url,
         tags = [],
+        status = 'In progress',
         cover = 'from-blue-500 via-sky-500 to-cyan-400',
         icon: Icon,
     } = project ?? {};
+
+    const getStatusStyles = (status) => {
+        const isDone = status === 'Done';
+        return {
+            badge: isDone
+                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                : 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+            dot: isDone ? 'bg-emerald-500' : 'bg-amber-500',
+        };
+    };
+
+    const statusStyles = getStatusStyles(status);
 
     const showImage = Boolean(image_url) && !imageFailed;
 
@@ -52,18 +65,28 @@ export const Card = ({ project }) => {
             </div>
 
             <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                    {id ? (
-                        <Link
-                            to={`/projects/${id}`}
-                            className="transition hover:text-blue-700 dark:hover:text-blue-300"
-                        >
-                            {title}
-                        </Link>
-                    ) : (
-                        title
-                    )}
-                </h3>
+                <div className="flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                        {id ? (
+                            <Link
+                                to={`/projects/${id}`}
+                                className="transition hover:text-blue-700 dark:hover:text-blue-300"
+                            >
+                                {title}
+                            </Link>
+                        ) : (
+                            title
+                        )}
+                    </h3>
+                    <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${statusStyles.badge}`}
+                    >
+                        <span
+                            className={`h-1.5 w-1.5 rounded-full ${statusStyles.dot}`}
+                        />
+                        {status}
+                    </span>
+                </div>
 
                 <p className="line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {description}
